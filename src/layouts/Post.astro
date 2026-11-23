@@ -90,5 +90,31 @@ const { title, description, pubDate, updatedDate, tags, heroImage, heroAlt, hero
       });
       pre.appendChild(btn);
     });
+
+    // Long code blocks wrapped in <div class="code-preview"> show the first
+    // lines with a fade and a "Show all" button. Optional: data-lines="N".
+    document.querySelectorAll('.prose .code-preview').forEach((wrap) => {
+      const pre = wrap.querySelector('pre');
+      if (!pre) return;
+      const total = (pre.querySelector('code')?.textContent ?? '').replace(/\n$/, '').split('\n').length;
+      const visible = Number(wrap.getAttribute('data-lines')) || 12;
+      if (total <= visible + 4) return; // not worth collapsing
+      wrap.style.setProperty('--preview-lines', String(visible));
+      wrap.classList.add('is-collapsed');
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'code-preview-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+      const label = () => (wrap.classList.contains('is-collapsed') ? `Show all ${total} lines` : 'Show less');
+      toggle.textContent = label();
+      toggle.addEventListener('click', () => {
+        const collapsing = !wrap.classList.contains('is-collapsed');
+        wrap.classList.toggle('is-collapsed');
+        toggle.setAttribute('aria-expanded', String(!collapsing));
+        toggle.textContent = label();
+        if (collapsing) wrap.scrollIntoView({ block: 'nearest' });
+      });
+      wrap.appendChild(toggle);
+    });
   </script>
 </Base>
