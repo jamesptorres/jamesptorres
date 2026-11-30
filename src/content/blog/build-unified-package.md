@@ -20,7 +20,7 @@ Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code
 
 You'll need:
 
-- **An existing X++ repo** in Azure Repos Git, with `main` and `test` branches. See [Part 1](/blog/tfvc-to-git-step-by-step/) for how to set one up.
+- **An existing X++ repo** in Azure Repos Git. See [Part 1](/blog/tfvc-to-git-step-by-step/) for how to set one up.
 - **Visual Studio** with the F&O tools and **Power Platform Tools**, connected to a UDE, with the repo cloned (Steps 2, 3, and 5).
 - **Rights in Azure DevOps** to install organization extensions, create an Artifacts feed, and create a pipeline (Steps 4, 6, and 9).
 - **A personal access token** with the **Packaging: Read & write** scope (Step 6).
@@ -48,7 +48,7 @@ C:\Repos\<RepoName>
 └── README.md
 ```
 
-These files travel through the same branch flow as any other change. Add them on a feature branch off `test`, such as `feature/build-pipeline`, and merge into `test` with a pull request.
+These files go through the same branch flow as any other change. This walkthrough uses `main`; use whichever branch fits your team's flow.
 
 ## Step 1: Record the target environment's versions and URL
 
@@ -397,7 +397,7 @@ A few notes:
 
 - **`vsVersion: '17.0'` means Visual Studio 2022,** which was on the `windows-latest` image at the time of writing.
 - **It needs a Windows agent.** The X++ build doesn't run on Linux.
-- **`trigger: none` means it only runs when you start it.** Triggers on `test` and `main` come later in the series.
+- **`trigger: none` means it only runs when you start it.** Automatic triggers come later in the series.
 
 ## Step 9: Commit and create the pipeline
 
@@ -409,7 +409,7 @@ A few notes:
    - `Projects/BuildProject/`, with the solution and its projects
    - any `.gitignore` re-include lines from Step 3, and the DLLs they cover
 2. In Visual Studio's **Git Changes**, review the list. No build output should appear.
-3. Commit, push, and merge into `test` with a pull request.
+3. Commit and push, then merge into `main` through your usual branch flow.
 
 ### Create the pipeline
 
@@ -419,16 +419,16 @@ A few notes:
 
 2. Select **Azure Repos Git**, then your repository.
 3. Select **Existing Azure Pipelines YAML file**.
-4. Set **Branch** to `test` and **Path** to `/azure-pipelines.yml`, then select **Continue**.
+4. Set **Branch** to `main` and **Path** to `/azure-pipelines.yml`, then select **Continue**.
 5. On **Review your pipeline YAML**, open the dropdown beside **Save and run** and select **Save**. Don't run it yet.
 
 ![The New pipeline wizard on the Review step, with the Connect, Select, Configure, and Review stages and the Save and run button with its dropdown](./images/build-unified-package/09-review-save.png)
 
-> **The branch you run decides what gets built.** A pipeline reads its YAML, and the code it builds, from the branch you pick. Until the files reach `main`, run it from `test`. Once you've promoted them, run from `main` to package production code.
+> **The branch you run decides what gets built.** A pipeline reads its YAML, and the code it builds, from the branch you pick, so every branch you want to build needs the pipeline files.
 
 ## Step 10: Run it and check the package
 
-1. Open the pipeline, select **Run pipeline**, choose the `test` branch, and select **Run**.
+1. Open the pipeline, select **Run pipeline**, choose the `main` branch, and select **Run**.
 2. If the run pauses with a message that it needs permission to access a resource, select **View**, then **Permit**.
 3. When the run finishes, open it and download the **UnifiedPackage** artifact from **Related**.
 
