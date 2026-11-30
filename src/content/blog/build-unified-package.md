@@ -36,7 +36,7 @@ The pipeline builds a Visual Studio solution, so the repo needs one solution wit
 - **One project covers a package with several models.** Point it at any one of them.
 - **The solution sets the build order.**
 
-In Visual Studio, on your feature branch:
+In Visual Studio, connected to a UDE with the repo open:
 
 1. Select **File > New > Project** and choose the **Finance Operations** template.
 2. Name the project after the package, such as `Build_<PackageName>`, set **Location** to `<repo>\Projects`, name the solution `BuildProject`, and leave **Place solution and project in the same directory** unticked.
@@ -371,7 +371,7 @@ A few notes:
 
 ### Commit through the branch flow
 
-1. On your feature branch, check that these are in place:
+1. Check that these are in place:
    - `azure-pipelines.yml` in the repo root
    - `Pipelines/nuget.config` and `Pipelines/packages.config`
    - `Projects/BuildProject/`, with the solution and its projects
