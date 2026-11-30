@@ -14,8 +14,6 @@ Once a pipeline builds the package, two things become possible. Every change can
 
 Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code into a package a unified environment will accept, and a quick way to check that package before you trust it. Deploying it comes in Part 3.
 
-> **Tested on:** D365 F&O 10.0.49 (application build 10.0.2790.83, platform build 7.0.8199.55), in November 2026, with five ISV packages as the test case. Values you supply are shown in angle brackets, like `<org>`.
-
 ## Why you need a pipeline
 
 A unified sandbox or production environment only accepts compiled code as a **Power Platform unified package**, and a pipeline is Microsoft's supported way to build one. The shortcuts don't work:
