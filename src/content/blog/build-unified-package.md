@@ -37,19 +37,36 @@ The pipeline builds a Visual Studio solution, so the repo needs one solution wit
 
 In Visual Studio, connected to a UDE with the repo open:
 
+### Create the first project
+
 1. Select **File > New > Project** and choose the **Finance Operations** template.
-2. Name the project after the package, such as `Build_<PackageName>`, set **Location** to `<repo>\Projects`, name the solution `BuildProject`, and leave **Place solution and project in the same directory** unticked.
+2. Fill in the new project details:
+   - **Project name:** name it after the package, such as `Build_<PackageName>`.
+   - **Location:** `<repo>\Projects`.
+   - **Solution name:** `BuildProject`.
+   - **Place solution and project in the same directory:** leave it unticked.
 3. Open the project's **Properties**, set **Model** to a model in that package, and select **OK**.
 
 ![Visual Studio project Properties with the Model set, and Solution Explorer showing the BuildProject solution with one project per package](./images/build-unified-package/02-project-properties.png)
 
-4. For each other package, right-click the solution, select **Add > New Project**, and repeat steps 2 and 3.
-5. Right-click the solution and select **Properties > Project Dependencies**. For each project, tick the projects whose packages it references.
+### Add a project for each other package
+
+1. Right-click the solution and select **Add > New Project**.
+2. Name it and set its **Model** the same way.
+3. Repeat until every package has a project.
+
+### Set the build order
+
+1. Right-click the solution and select **Properties > Project Dependencies**.
+2. Select each project in turn, and tick the projects whose packages it references.
 
 ![The solution's Project Dependencies page, with one project selected and the projects it depends on ticked](./images/build-unified-package/03-project-dependencies.png)
 
-6. On the **Build Order** tab, check that base packages come before the packages that depend on them.
-7. Select **File > Save All**, then build the solution once to confirm it compiles.
+3. On the **Build Order** tab, check that base packages come before the packages that depend on them.
+
+### Save and build
+
+Select **File > Save All**, then build the solution once to confirm it compiles.
 
 ## Step 3: Make sure the build has everything it needs in Git
 
