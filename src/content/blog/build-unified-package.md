@@ -14,7 +14,7 @@ Once a pipeline builds the package, two things become possible. Every change can
 
 Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code into a package a unified environment will accept, and a quick way to check that package before you trust it. Deploying it comes in Part 3.
 
-> **Why a pipeline?** There are more manual ways to get a package, such as converting a legacy deployable package with ModelUtil.exe, but they have to be repeated, and checked, for every change. One shortcut doesn't work at all: Visual Studio's **Create Deployment Package** doesn't produce a usable package in the unified experience. A pipeline is Microsoft's supported route, and it builds the package the same way every time.
+> **Why a pipeline?** There are more manual ways to build a code package, but I prefer automation. If you only build a package now and then, you don't have to remember all the manual steps.
 
 ## Before you start
 
