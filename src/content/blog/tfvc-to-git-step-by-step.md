@@ -2,6 +2,7 @@
 title: "Do You Git It? Part 1: Migrating D365 F&O from TFVC to Git"
 description: "The hands-on walkthrough: setting up the Git repo in Azure DevOps and moving your D365 F&O code over from TFVC, one step at a time."
 pubDate: 2026-11-02
+updatedDate: 2026-11-30
 tags: ["D365 F&O", "Technical"]
 heroImage: ./images/tfvc-to-git/part1-cover.png
 heroAlt: "Do You Git It? Part 1: Migrating from TFVC to Git, step by step, with a diagram of commits moving between test and main branches"
@@ -253,5 +254,5 @@ Moving changes one at a time is more work than a bulk copy, but every change lan
 
 ## What's next
 
-That's Part 1: your code is in Git and validated, your branches are in place, the team is working in Git, and in-flight work is moving through the same path as everything else. In Part 2, I'll cover configuring the repo itself: branch security and policies so nobody commits directly to `test` or `main`, plus pipelines and releases.
+That's Part 1: your code is in Git and validated, your branches are in place, the team is working in Git, and in-flight work is moving through the same path as everything else. In [Part 2](/blog/build-unified-package/), I'll automate building your code into a package that unified environments accept, the foundation for gated check-ins and automated deployments.
 
