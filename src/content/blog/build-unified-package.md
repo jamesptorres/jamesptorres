@@ -16,40 +16,6 @@ Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code
 
 > **Why a pipeline?** There are more manual ways to build a code package, but I prefer automation. If you only build a package now and then, you don't have to remember all the manual steps.
 
-## Before you start
-
-You'll need:
-
-- **An existing X++ repo** in Azure Repos Git. See [Part 1](/blog/tfvc-to-git-step-by-step/) for how to set one up.
-- **Visual Studio** with the F&O tools and **Power Platform Tools**, connected to a UDE, with the repo cloned (Steps 2, 3, and 5).
-- **Rights in Azure DevOps** to install organization extensions, create an Artifacts feed, and create a pipeline (Steps 4, 6, and 9).
-- **A personal access token** with the **Packaging: Read & write** scope (Step 6).
-
-Two limits are worth knowing up front. Check the current figures, since they change:
-
-- **Azure Artifacts storage:** a free organization gets 2 GiB. The five build packages take a little over 1 GiB, so one release fits, but two won't.
-- **Microsoft-hosted agents:** a free organization gets a monthly allowance of minutes, and each job can run for 60 minutes at most. A build fits comfortably. The limit matters in Part 3.
-
-### What gets added to the repo
-
-Part 1's layout doesn't change. The pipeline adds one file and two folders:
-
-```text
-C:\Repos\<RepoName>
-├── azure-pipelines.yml        new: the pipeline definition
-├── Pipelines/                 new
-│   ├── nuget.config           points at the Artifacts feed
-│   └── packages.config        pins the build package versions
-├── Metadata/                  from Part 1, unchanged
-├── Projects/
-│   ├── YourProject/           from Part 1, unchanged
-│   └── BuildProject/          new: the solution the pipeline builds
-├── .gitignore                 from Part 1, unchanged
-└── README.md
-```
-
-These files go through the same branch flow as any other change. This walkthrough uses `main`; use whichever branch fits your team's flow.
-
 ## Step 1: Record the target environment's versions and URL
 
 You need three values from the environment you'll deploy to. The build numbers decide which build packages you can use in Step 5.
@@ -177,6 +143,8 @@ The five packages follow two version numbers:
 ## Step 6: Create the Azure Artifacts feed and push the packages
 
 The pipeline restores the five packages from an Azure Artifacts feed in your project, so they need to be uploaded there once per F&O release.
+
+> **Watch the storage limit.** A free Azure DevOps organization gets 2 GiB of Artifacts storage, and the five packages take a little over 1 GiB. One release fits; two won't. Check the current limit, since it changes.
 
 ### Create the feed
 
@@ -433,6 +401,8 @@ A few notes:
 3. When the run finishes, open it and download the **UnifiedPackage** artifact from **Related**.
 
 A first run on a new pipeline often fails. The troubleshooting table below covers the causes we hit.
+
+> **Hosted agent limits.** A free organization gets a monthly allowance of Microsoft-hosted minutes, and each job can run for 60 minutes at most. A build fits comfortably. The limit matters when you deploy, in Part 3.
 
 ### Check the package before you deploy it
 
