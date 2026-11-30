@@ -14,14 +14,7 @@ Once a pipeline builds the package, two things become possible. Every change can
 
 Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code into a package a unified environment will accept, and a quick way to check that package before you trust it. Deploying it comes in Part 3.
 
-## Why you need a pipeline
-
-A unified sandbox or production environment only accepts compiled code as a **Power Platform unified package**, and a pipeline is Microsoft's supported way to build one. The shortcuts don't work:
-
-- **Visual Studio deploys only to a unified developer environment (UDE).** It can't push code to a sandbox or production.
-- **Create Deployment Package in Visual Studio isn't a route.** Microsoft says packages can't be created from Visual Studio in the unified experience. In our tests the button ran, but the package it produced had no compiled code in it.
-- **ModelUtil.exe only converts.** It turns an existing legacy package into a unified package. It doesn't build one from source.
-- **A sandbox can't give you build tools.** Visual Studio downloads what it needs to build only when it's connected to a UDE.
+> **Why a pipeline?** There are more manual ways to get a package, such as converting a legacy deployable package with ModelUtil.exe, but they have to be repeated, and checked, for every change. One shortcut doesn't work at all: Visual Studio's **Create Deployment Package** doesn't produce a usable package in the unified experience. A pipeline is Microsoft's supported route, and it builds the package the same way every time.
 
 ## Before you start
 
