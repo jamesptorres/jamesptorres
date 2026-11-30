@@ -10,9 +10,7 @@ draft: false
 
 In [Part 1](/blog/tfvc-to-git-step-by-step/), we moved the code from TFVC into Git, with a `Metadata` and a `Projects` folder and `main` and `test` branches. The next step is to stop preparing code packages by hand.
 
-Once a pipeline builds the package, two things become possible. Every change can be built and checked automatically before it's merged, which is a gated check-in. And every deployment can start from the same, repeatable package, instead of whatever was built on someone's machine. I'll cover both later in the series.
-
-Part 2 lays the foundation: an Azure DevOps pipeline that compiles your X++ code into a package a unified environment will accept, and a quick way to check that package before you trust it. Deploying it comes in Part 3.
+Once a pipeline builds the package, every change can be built and checked before it's merged, which is a gated check-in, and every deployment can start from the same, repeatable package. I'll cover both later in the series. This post lays the foundation: a pipeline that compiles your X++ code into a unified package, and a quick way to check that package before you trust it. Deploying it comes in Part 3.
 
 > **Why a pipeline?** There are more manual ways to build a code package, but I prefer automation. If you only build a package now and then, you don't have to remember all the manual steps.
 
