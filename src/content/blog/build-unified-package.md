@@ -31,7 +31,7 @@ The pipeline builds a Visual Studio solution, so the repo needs one solution wit
 
 - **One project per package** you want in the deployment: your own packages, and any ISV packages you hold as source.
 - **The project can be empty.** A package is always built in full, so the project doesn't need any objects in it.
-- **One project covers a package with several models.** Point it at any one of them.
+- **One project covers a package with several models.** Point it at any one of them. Don't add a project for each model: every project builds its whole package, so the same package gets compiled more than once and the build just takes longer.
 - **The solution sets the build order.**
 
 In Visual Studio, connected to a UDE with the repo open:
