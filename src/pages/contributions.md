@@ -42,10 +42,8 @@ intro: Credentials and community work, newest first.
 
 ## Writing
 
-| Date | Post | Series |
-|------|------|--------|
-| Nov 30, 2026 | [Part 2: Building a unified package in Azure DevOps](/blog/build-unified-package/) | Do You Git It? |
-| Nov 2, 2026 | [Part 1: Migrating D365 F&O from TFVC to Git](/blog/tfvc-to-git-step-by-step/) | Do You Git It? |
-| Oct 26, 2026 | [A Git strategy for D365 F&O teams](/blog/do-you-git-it-d365-fo-git-strategy/) | Do You Git It? |
+| Dates | Series | Posts |
+|-------|--------|-------|
+| Oct to Nov 2026 | [Do You Git It? Git for D365 F&O teams](/blog/do-you-git-it-d365-fo-git-strategy/) | 3 |
 
 All posts are on the [blog](/blog/).
