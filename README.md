@@ -1,6 +1,6 @@
 # jamesptorres.com
 
-Personal ERP blog. Astro + Markdown, deployed to GitHub Pages by GitHub Actions.
+Personal Dynamics 365 blog. Astro + Markdown, deployed to GitHub Pages by GitHub Actions.
 
 ## Write a post
 
@@ -13,7 +13,7 @@ npm run dev            # preview at http://localhost:4321 (drafts visible)
 Set `draft: false`, commit, push to `main`. Live in ~1-2 minutes.
 
 - Images: put them next to the post (e.g. `src/content/blog/images/<post>/`) and reference relatively. Astro optimizes them. Crop, compress, and **redact tenant/customer data** first.
-- Tags: lowercase, hyphenated (`d365-fo`, `ai`, `headless-erp`).
+- Tags: the categories are `D365 F&O`, `AI`, `Leading teams` and `Personal`. Add `Power Platform` or `Azure` only when a post needs it.
 - Files starting with `_` in `src/content/blog/` are ignored.
 
 ## Headshot

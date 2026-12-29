@@ -5,7 +5,7 @@ import { getPosts, slugifyTag } from '../../utils';
 const posts = await getPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
-<Base title="Blog" description="Posts on Dynamics 365 F&O, AI in ERP, and headless ERP.">
+<Base title="Blog" description="Posts on Dynamics 365, Power Platform, AI and leading technical delivery.">
   <div class="container">
     <header class="page-head">
       <h1>Blog</h1>

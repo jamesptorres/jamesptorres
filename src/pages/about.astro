@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
 import { LINKEDIN_URL } from '../consts';
+
 import dogs from '../assets/about/dogs.jpg';
 import huayna from '../assets/about/huayna-picchu.jpg';
 import blueHole from '../assets/about/blue-hole.jpg';
@@ -10,7 +11,7 @@ import waterfall from '../assets/about/waterfall.jpg';
 
 const facts = [
   'Based in Indiana',
-  '10+ years in Dynamics',
+  'More than ten years in Dynamics 365',
   'Loves to travel',
   'Dog dad of three',
   'Vegetarian',
@@ -25,15 +26,19 @@ const photos = [
   { src: waterfall, alt: 'James and his wife in front of a waterfall in a mossy rock canyon in Iceland', caption: 'Chasing waterfalls in Iceland' },
 ];
 ---
-<Base title="About" description="About James Torres: Dynamics 365 F&O architect, tinkerer, traveler, and dog dad.">
+<Base title="About" description="About James Torres, who leads a technical team delivering Dynamics 365 solutions.">
   <div class="container-read">
     <header class="about-head">
       <Avatar size={280} eager />
       <div>
         <h1>About me</h1>
-        <p>Technical architect for Dynamics 365 F&amp;O, designing ERP solutions that fit how businesses actually run.</p>
+        <p>
+          I'm James Torres. I lead a technical team delivering Dynamics 365 solutions, and I help the
+          organizations we work with make sound decisions about their systems.
+        </p>
       </div>
     </header>
+
     <ul class="quick-facts" aria-label="Quick facts">
       {facts.map((f) => <li>{f}</li>)}
     </ul>
@@ -54,23 +59,24 @@ const photos = [
     <div class="prose">
       <h2>Hi, I'm James</h2>
       <p>
-        I've spent more than ten years in the Microsoft business applications world, most of it in
-        Dynamics 365 Finance &amp; Operations. For years I've leaned on this community's blogs, forum answers, and conference sessions to get past my own
-        hurdles.
+        I've spent more than ten years in Microsoft Dynamics 365, with Finance &amp; Operations as my
+        foundation and experience across CRM, Power Platform and Azure. For years I've leaned on this
+        community's blogs, forum answers, and conference sessions to get past my own hurdles.
       </p>
       <p>
-        Speaking at Community Summit this year made something click: if something I write helps even one
+        Speaking at Community Summit North America in 2026 made something click: if something I write helps even one
         person get past a hurdle, or see a problem from a new angle, it's worth doing. This blog is my way
-        of giving back to the community that built that foundation, and of joining the conversation instead
+        of giving back to the community that built that foundation, and a way to join the conversation instead
         of just reading it.
       </p>
 
       <h2>What you'll find here</h2>
       <p>
         Posts based on my own experiences and challenges. When I write a guide, I'll start with the scenario
-        I was actually trying to solve, so you can tell whether it fits yours. Expect D365 F&amp;O development
-        and architecture, practical uses of AI in ERP, and some thinking out loud about where headless ERP
-        is going.
+        I was actually trying to solve, so you can tell whether it fits yours. I write about three things:
+        building on Dynamics 365 and the Microsoft platform around it, putting AI to work in the business,
+        and leading technical teams through implementations. Expect some thinking out loud about where
+        headless ERP is going, too.
       </p>
 
       <h2>How I got here</h2>
@@ -85,12 +91,20 @@ const photos = [
 
       <h2>What I do</h2>
       <p>
-        I'm a technical architect specializing in D365 F&amp;O, working across the connected Microsoft
-        stack, including Power Platform and Azure. Most of my work is setting technical direction: shaping
-        solution designs, making the trade-off calls, and guiding development teams from first workshop to
-        go-live. I'm usually pulled in when a problem crosses boundaries: a performance issue spanning F&amp;O
-        and the wider Microsoft ecosystem, an integration that has to write back, a development process that needs
-        modernizing, or putting AI to practical use in X++ and configuration.
+        I lead a technical team delivering Dynamics 365 solutions. My work comes down to two things:
+        getting implementations delivered well, and growing the engineers who deliver them. I set technical
+        direction across projects, hold a high standard for how we build, and coach developers into leads
+        who can run a project themselves.
+      </p>
+      <p>
+        I also work with clients on the decisions behind the build: what the platform should handle as
+        standard, where custom work is worth the investment, and how to bring AI into their business as
+        it changes what these systems can do.
+      </p>
+      <p>
+        I'm usually pulled in when a problem crosses boundaries: a performance issue spanning F&amp;O
+        and the wider Microsoft ecosystem, an integration that has to write back, a development process that
+        needs modernizing, or putting AI to practical use in X++ and configuration.
       </p>
       <p>More about my professional career on <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>.</p>
 
@@ -111,8 +125,9 @@ const photos = [
 
       <div class="signoff">
         <p>
-          Thanks for stopping by. If something here helps, or you'd approach it differently, come say hi on{' '}
-          <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>.
+          Thanks for stopping by. If something here helps, or you'd do it differently, come say hi on{' '}
+          <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>. If you're working through a Dynamics 365
+          project and want help, reach out there too.
         </p>
         <p class="signature">Keep tinkering,<br />James</p>
       </div>

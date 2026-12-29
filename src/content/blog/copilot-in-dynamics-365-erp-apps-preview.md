@@ -3,8 +3,8 @@ title: "Copilot is moving inside D365 F&O. Here's what you need before you can t
 description: "Microsoft's new in-app Copilot for Dynamics 365 Finance and Supply Chain Management knows the page you're on and can act on your data. It's in public preview, and if you can't find it in Feature management yet, you haven't done anything wrong."
 pubDate: 2026-12-28
 tags: ["D365 F&O", "AI", "Technical"]
-heroImage: ./images/copilot-in-dynamics-365-erp-apps-preview/cover-v2.png
-heroAlt: "Copilot moves inside. What you need before you can turn it on. A sketch of an F&O page with a Copilot chat pane: a question about overdue order lines, an answer, and an Approve button"
+heroImage: ./images/copilot-in-dynamics-365-erp-apps-preview/cover-v3.png
+heroAlt: "Copilot is moving inside D365 F&O. Here's what you need before you can turn it on. A sketch of an F&O page with a Copilot chat pane: a question about overdue order lines, an answer, and an Approve button"
 draft: false
 ---
 

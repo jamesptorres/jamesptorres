@@ -3,7 +3,7 @@ title: ""
 description: "One or two sentences. Used for SEO, RSS, and link previews."
 pubDate: YYYY-MM-DD
 # updatedDate: YYYY-MM-DD
-tags: ["d365-fo"]   # e.g. d365-fo, ai, headless-erp, x++, integration, data
+tags: ["D365 F&O"]   # categories: D365 F&O, AI, Leading teams, Personal (add Power Platform or Azure only when a post needs it)
 draft: true         # flip to false when ready to publish
 # heroImage: ./images/my-post/hero.png   # relative to this file; optional
 # heroAlt: "What the image shows"
